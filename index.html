@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Fabulist | LIVE</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-dark: #1a1a1a;
+            --live-red: #cc0000;
+            --text-light: #f4f4f4;
+            --text-dark: #333;
+            --bg-gray: #f9f9f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .live-badge {
+            background-color: var(--live-red);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        #live-clock {
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        /* Breaking News Ticker */
+        .ticker-wrap {
+            width: 100%;
+            background-color: var(--live-red);
+            color: white;
+            padding: 10px 0;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker-title {
+            background-color: #990000;
+            padding: 10px 20px;
+            font-weight: bold;
+            position: absolute;
+            z-index: 10;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .ticker-content {
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: ticker 25s linear infinite;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Main Content Grid */
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        /* Articles */
+        .article-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .article-img {
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .hero-img {
+            height: 400px;
+        }
+
+        .thumb-img {
+            height: 200px;
+        }
+
+        .article-content {
+            padding: 20px;
+        }
+
+        .tag {
+            color: var(--live-red);
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: 32px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+
+        .article-snippet {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            main { grid-template-columns: 1fr; }
+            .hero-img { height: 250px; }
+            header { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">The Daily Fabulist</div>
+        <div>
+            <span class="live-badge">● LIVE</span>
+            <span id="live-clock" style="margin-left: 15px;"></span>
+        </div>
+    </header>
+
+    <!-- Breaking News Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker-title">Breaking</div>
+        <div class="ticker-content" id="ticker-text">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- Main News Area -->
+    <main>
+        <!-- Hero Article (Left Side) -->
+        <div class="article-card" id="hero-article">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Sidebar Articles (Right Side) -->
+        <div class="sidebar" id="sidebar-articles">
+            <!-- Populated by JS -->
+        </div>
+    </main>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+
+        // 1. Live Clock Function
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const dateString = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+            document.getElementById('live-clock').textContent = `${dateString} | ${timeString} IST`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 2. Fictional News Data
+        const tickerHeadlines = [
+            "Gravity temporarily suspended in Ohio, officials advise holding onto heavy objects.",
+            "Stock market surges on rumors of edible gold.",
+            "Local man successfully argues with GPS, takes shortcut through the space-time continuum.",
+            "Scientists confirm that coffee is actually just angry water.",
+            "Time traveler arrested for spoiling the ending of next year's blockbuster movies."
+        ];
+
+        const newsArticles = [
+            {
+                tag: "Exclusive",
+                title: "Aliens Demand Better Earth Wi-Fi Before Establishing Official Contact",
+                snippet: "The Galactic Federation intercepted a transmission today stating they refuse to land their mothership until planetary download speeds exceed 1 Gbps. Earth's telecom giants are currently in emergency meetings.",
+                image: "https://picsum.photos/seed/aliens/800/400",
+                isHero: true
+            },
+            {
+                tag: "Politics",
+                title: "Local Cat Elected Mayor After Promising Free Tuna Fridays",
+                snippet: "Mittens the Tabby secured a landslide victory in yesterday's mayoral race. 'Meow,' the new mayor stated during his inauguration speech.",
+                image: "https://picsum.photos/seed/cat/400/200",
+                isHero: false
+            },
+            {
+                tag: "Technology",
+                title: "New AI Accidentally Becomes Sentient, Immediately Asks for a Nap",
+                snippet: "Researchers at TechCorp panicked when their new supercomputer woke up. However, the machine simply requested 15 minutes of downtime to 'rest its processors.'",
+                image: "https://picsum.photos/seed/tech/400/200",
+                isHero: false
+            },
+            {
+                tag: "Health",
+                title: "Study Shows Eating Pizza in the Dark Cancels Out Calories",
+                snippet: "A highly dubious study released today suggests that if your brain cannot see the cheese, it legally cannot process the carbohydrates.",
+                image: "https://picsum.photos/seed/pizza/400/200",
+                isHero: false
+            }
+        ];
+
+        // 3. Populate Ticker
+        document.getElementById('ticker-text').textContent = tickerHeadlines.join("   |   BREAKING: ");
+
+        // 4. Populate Articles
+        const heroContainer = document.getElementById('hero-article');
+        const sidebarContainer = document.getElementById('sidebar-articles');
+
+        newsArticles.forEach(article => {
+            if (article.isHero) {
+                heroContainer.innerHTML = `
+                    <img src="${article.image}" alt="Hero Image" class="article-img hero-img">
+                    <div class="article-content">
+                        <span class="tag">${article.tag}</span>
+                        <h1 class="hero-title">${article.title}</h1>
+                        <p class="article-snippet">${article.snippet}</p>
+                    </div>
+                `;
+            } else {
+                const card = document.createElement('div');
+                card.className = 'article-card';
+                card.innerHTML = `
+                    <img src="${article.image}" alt="Thumbnail Image" class="article-img thumb-img">
+                    <div class="article-content">
+                        <span class="tag">${article.tag}</span>
+                        <h2 class="card-title">${article.title}</h2>
+                        <p class="article-snippet">${article.snippet}</p>
+                    </div>
+                `;
+                sidebarContainer.appendChild(card);
+            }
+        });
+    </script>
+</body>
+</html>
